@@ -3,7 +3,7 @@ package parks;
 
 public class Entrance extends Thread{
     private final Ride ride;
-    private int addVisTime;
+    private final int addVisTime;
     
     public Entrance(Ride r,int addVisT){   
         ride=r;
@@ -24,7 +24,9 @@ public class Entrance extends Thread{
                 ride.addVisitor(v);
                 sleep((long)(addVisTime+Math.random()*2*addVisTime));
            }
-       }catch(InterruptedException e){}        
+       }catch(InterruptedException e){
+        Thread.currentThread().interrupt();
+       }        
     }
 
     public void stopEntrance(){

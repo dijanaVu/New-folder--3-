@@ -22,7 +22,9 @@ public class RideManager extends Thread{
                   //  canvas.repaint();
                     ride.RemoveVisitor();
             }
-        }catch(InterruptedException e){}        
+        }catch(InterruptedException e){
+            Thread.currentThread().interrupt();
+        }        
     }
     
     public void endRideManager(){

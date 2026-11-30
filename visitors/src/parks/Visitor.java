@@ -2,7 +2,7 @@ package parks;
 
 public class Visitor {
    private static int Id=0;
-   private int id;
+   private final int id;
    
    public Visitor(){
        Id++;

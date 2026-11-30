@@ -4,20 +4,23 @@ import java.awt.Color;
 import java.awt.Graphics;
 
 public class Ride {
-    private Visitor[] visitors=new Visitor[10];
-    private int i=0, first=0,last=0;
-    private Canvas canvas;
+    private final Visitor[] visitors;
+    private int i=0, first=0,last=0,capacity;
 
-    public Ride(Canvas c){
+    private final Canvas canvas;
+
+    public Ride(Canvas c,int capacity){
         canvas=c;
+        this.capacity=capacity;
+        visitors=new Visitor[capacity];
     }
 
     public synchronized  void addVisitor(Visitor v)throws InterruptedException{
-        while(i>=10){wait();}
+        while(i>=capacity){wait();}
         {
           visitors[first++]=v;
           canvas.repaint();
-          first%=10;
+          first%=capacity;
           i++; 
         }    
     }
@@ -40,6 +43,7 @@ public class Ride {
        // Graphics g=canvas.getGraphics();
        int w=canvas.getWidth()/15;
        int h=canvas.getHeight()/3;
+       canvas.setBackground(Color.lightGray);
       // if(numberV()==0)
         //    g.drawString("Waiting ", w*2, 2*h); 
        for(int j=0;j<visitCopy.length;j++){ 
@@ -57,13 +61,14 @@ public class Ride {
         }      
     }
 
-   public synchronized void RemoveVisitor(){
-        if(i>0){
+   public synchronized void RemoveVisitor()throws InterruptedException{
+        while(i==0){wait();}
+        {
             visitors[last++]=null;
             i--;
-            last%=10;
+            last%=capacity;
             canvas.repaint();
-             notify();
+            notifyAll();
         }
    }   
 }

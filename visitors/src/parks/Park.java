@@ -15,14 +15,16 @@ public class Park extends Frame {
        @Override 
         public void update(Graphics g){
             g.setColor(getBackground()); 
-            g.fillRect(0,0,getWidth(),getHeight());       
+            g.fillRect(0,0,getWidth(),getHeight());  
+          
               paint(g);
         }
     };
 
-    private int addVisTime=1100;
-    private int remVisTime=1900;
-    private Ride ride=new Ride(canvas);
+    private static final int addVisTime=1100;
+    private static final int remVisTime=1900;
+    private static final int capacity=10;
+    private Ride ride=new Ride(canvas,capacity);
     private Entrance entrance=new Entrance(ride,addVisTime);
     private RideManager rideManager=new RideManager(ride,remVisTime);
    
@@ -32,6 +34,7 @@ public class Park extends Frame {
         setSize(700,300);
         setVisible(true);
         add(canvas);
+
         addWindowListener(new WindowAdapter(){
        @Override
        public void windowClosing(WindowEvent d)
@@ -40,6 +43,7 @@ public class Park extends Frame {
           entrance.stopEntrance();
           dispose();}
        });
+
        entrance.startEntrance();
        rideManager.startRideManager();
      //  rideManagerGraphics.startRideManager();
